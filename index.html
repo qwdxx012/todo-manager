@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Manager</title>
+  <!-- подключаю шрифт Inter через Google Fonts, указываю нужные начертания -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- подключаю Tailwind CSS через CDN — буду использовать его утилитарные классы для стилей -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- подключаю Font Awesome библиотека иконок, использую иконки корзины и облака -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif; /* ставлю Inter дефолтным шрифтом */
+    }
+
+    /* класс для выполненных задач зачёркиваю текст и делаю полупрозрачным */
+    .task-completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* стиль активной кнопки фильтра подсвечиваю зелёным чтобы было видно какой фильтр выбран */
+    .filter-btn.active {
+      background-color: #10b981;
+      color: white;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-950 min-h-screen py-10 text-zinc-200">
+
+  <!-- основная карточка приложения по центру страницы -->
+  <div class="max-w-2xl mx-auto bg-zinc-900 rounded-3xl shadow-2xl overflow-hidden border border-zinc-800">
+
+    <!-- шапка с названием приложения -->
+    <div class="bg-black text-white p-8">
+      <h1 class="text-4xl font-bold tracking-tighter">Todo Manager</h1>
+    </div>
+
+    <div class="p-8">
+
+      <!-- форма добавления задачи: поле ввода + выбор приоритета + кнопка -->
+      <!-- id="taskForm" нужен чтобы поймать событие submit в main.js -->
+      <form id="taskForm" class="flex gap-3 mb-8">
+        <!-- поле ввода текста задачи, required не даст отправить пустую форму -->
+        <input
+          type="text"
+          id="taskInput"
+          class="flex-1 bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-500 text-lg placeholder-zinc-500"
+          placeholder="Что нужно сделать?"
+          required>
+
+        <!-- выпадающий список приоритетов: low, medium (по умолчанию), high -->
+        <select
+          id="prioritySelect"
+          class="bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-4 text-zinc-300 focus:outline-none focus:border-emerald-500">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <!-- кнопка отправки формы, тип submit запускает событие submit на форме -->
+        <button
+          type="submit"
+          class="bg-emerald-600 hover:bg-emerald-500 px-10 rounded-2xl text-white font-medium transition-all active:scale-95">
+          Добавить
+        </button>
+      </form>
+
+      <!-- кнопки фильтрации, data-filter читается в main.js через e.target.dataset.filter -->
+      <div class="flex gap-2 mb-6" id="filters">
+        <button data-filter="all"
+          class="filter-btn active px-6 py-3 rounded-2xl text-sm font-medium">Все</button>
+        <button data-filter="active"
+          class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium">Активные</button>
+        <button data-filter="completed"
+          class="filter-btn px-6 py-3 rounded-2xl text-sm font-medium">Выполненные</button>
+      </div>
+
+      <!-- сюда main.js динамически добавляет элементы задач через appendChild -->
+      <ul id="taskList" class="space-y-3 min-h-[320px]"></ul>
+
+      <!-- нижняя панель: статистика слева, кнопки действий справа -->
+      <div class="mt-10 flex justify-between items-center text-sm">
+        <!-- сюда main.js записывает количество задач и выполненных -->
+        <span id="stats" class="text-zinc-500 font-medium">0 задач • 0 выполнено</span>
+
+        <div class="flex gap-4">
+          <!-- кнопка загрузки задач с сервера через Fetch API (JSONPlaceholder) -->
+          <button id="loadSamples"
+            class="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-2 transition">
+            <i class="fas fa-cloud-download-alt"></i> Загрузить с сервера
+          </button>
+
+          <!-- кнопка очистки выполненных задач -->
+          <button id="clearCompleted"
+            class="text-red-400 hover:text-red-500 font-medium transition">
+            Очистить выполненные
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- подключаю main.js как ES6-модуль, type="module" позволяет использовать import/export -->
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
